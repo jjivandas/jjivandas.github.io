@@ -13,7 +13,8 @@
         {% if recipe.image %}
           <img class="recipe-image" src="{{ recipe.image }}" alt="{{ recipe.title }}">
         {% endif %}
-        <p>{{ recipe.description }}</p>
+        {% if recipe.description %}<p>{{ recipe.description }}</p>{% endif %}
+        <p class="muted">Recipe coming soon.</p>
       </div>
     {% endfor %}
   </div>

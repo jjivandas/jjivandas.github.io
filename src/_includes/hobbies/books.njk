@@ -1,23 +1,71 @@
-{# Books page. Data: src/_data/books.json — status is "reading" or "read". #}
-<section class="section">
-  <p>Reading helps me learn with fewer distractions. I track both finished books and a growing list to read.</p>
+{# Book shelf. Data: src/_data/books.json → enriched by src/_data/shelf.js (covers, spine colors).
+   Click a spine to open that book's pop-up. Wired up in js/site.js. #}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
 
-  <h2>Currently Reading</h2>
-  <ul>
-    {% for book in books %}{% if book.status == "reading" %}
-      <li><em>{{ book.title }}</em> — {{ book.author }}</li>
-    {% endif %}{% endfor %}
-  </ul>
+{%- macro stars(rating) -%}
+  <span class="stars" style="--rating: {{ rating }}" title="{{ rating }} / 5" aria-label="Rated {{ rating }} out of 5">
+    <span class="stars-glyphs" aria-hidden="true">★★★★★</span><span class="stars-value" aria-hidden="true">{{ rating }} / 5</span>
+  </span>
+{%- endmacro -%}
 
-  <h2>Books I Have Read</h2>
-  <table>
-    <thead>
-      <tr><th>Book</th><th>Author</th><th>Rating (X/5)</th></tr>
-    </thead>
-    <tbody>
-      {% for book in books %}{% if book.status == "read" %}
-        <tr><td>{{ book.title }}</td><td>{{ book.author }}</td><td>{{ book.rating }}</td></tr>
-      {% endif %}{% endfor %}
-    </tbody>
-  </table>
+{%- macro spineText(book) -%}
+  <span class="spine-title">{{ book.spineTitle }}</span>
+  <span class="spine-sep" aria-hidden="true">✦</span>
+  <span class="spine-author">{{ book.spineAuthor }}</span>
+{%- endmacro -%}
+
+<section class="section library" data-library>
+  <div class="bookcase">
+    {# Top shelf: books in progress lie flat, with a star floating over them #}
+    {% if shelf.reading.length %}
+      <div class="shelf shelf-reading">
+        <div class="flat-stack">
+          <span class="reading-star" aria-hidden="true" title="Currently reading">★</span>
+          {% for book in shelf.reading %}
+            <button class="spine spine-flat" type="button" data-book="{{ book.id }}"
+                    aria-label="Currently reading: {{ book.title }} by {{ book.author }}"
+                    style="--spine: {{ book.color }}; --spine-ink: {{ book.ink }}; --w: {{ book.width }}px; --h: {{ book.height }}px">
+              {{ spineText(book) }}
+            </button>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {# Finished books stand upright #}
+    <div class="shelf shelf-read">
+      {% for book in shelf.read %}
+        <div class="slot">
+          <button class="spine" type="button" data-book="{{ book.id }}"
+                  aria-label="{{ book.title }} by {{ book.author }}, rated {{ book.rating }} out of 5"
+                  style="--spine: {{ book.color }}; --spine-ink: {{ book.ink }}; --w: {{ book.width }}px; --h: {{ book.height }}px">
+            {{ spineText(book) }}
+          </button>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <p class="shelf-hint">Pick a book off the shelf.</p>
+
+  {% for book in shelf.all %}
+    <dialog class="book-dialog" id="book-{{ book.id }}" aria-label="{{ book.title }}">
+      <button class="book-dialog-close" type="button" aria-label="Close" data-close>×</button>
+      {% if book.cover %}
+        <picture>
+          <source type="image/webp" srcset="{{ book.cover.webp }}" sizes="180px">
+          <img class="book-cover" src="{{ book.cover.src }}" srcset="{{ book.cover.jpeg }}" sizes="180px" alt="Cover of {{ book.title }}" loading="lazy" decoding="async" eleventy:ignore>
+        </picture>
+      {% else %}
+        <div class="book-cover book-cover-blank" style="--spine: {{ book.color }}; --spine-ink: {{ book.ink }}">{{ book.title }}</div>
+      {% endif %}
+      <div class="book-info">
+        {% if book.status == "reading" %}<span class="book-badge">★ Currently reading</span>{% endif %}
+        <h2 class="book-title">{{ book.title }}</h2>
+        <p class="book-author">{{ book.author }}</p>
+        {% if book.rating %}{{ stars(book.rating) }}{% endif %}
+      </div>
+    </dialog>
+  {% endfor %}
 </section>

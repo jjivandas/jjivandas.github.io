@@ -31,3 +31,19 @@ document.querySelectorAll("[data-tabs]").forEach(function (container) {
     });
   });
 });
+
+// Book shelf: clicking a spine opens that book's pop-up (<dialog>); click outside, ×, or Esc closes it.
+document.querySelectorAll("[data-library]").forEach(function (library) {
+  library.querySelectorAll(".spine").forEach(function (spine) {
+    spine.addEventListener("click", function () {
+      var dialog = document.getElementById("book-" + spine.getAttribute("data-book"));
+      if (dialog) dialog.showModal();
+    });
+  });
+  library.querySelectorAll(".book-dialog").forEach(function (dialog) {
+    dialog.addEventListener("click", function (event) {
+      // A click on the dark backdrop lands on the dialog element itself
+      if (event.target === dialog || event.target.hasAttribute("data-close")) dialog.close();
+    });
+  });
+});

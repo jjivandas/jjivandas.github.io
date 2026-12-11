@@ -1,14 +1,13 @@
 [
-  { "title": "Alexander the Great", "author": "Philip Freeman", "status": "reading" },
+  { "title": "Alexander the Great", "author": "Philip Freeman", "coverId": 8058688, "status": "reading" },
   { "title": "Sapiens", "author": "Yuval Noah Harari", "rating": 4.3, "status": "read" },
-  { "title": "The Alchemist", "author": "Paulo Coelho", "rating": 4.5, "status": "read" },
+  { "title": "The Alchemist", "author": "Paulo Coelho", "coverId": 7414780, "rating": 4.5, "status": "read" },
   { "title": "Steve Jobs", "author": "Walter Isaacson", "rating": 5, "status": "read" },
   { "title": "Source Code", "author": "Bill Gates", "rating": 4, "status": "read" },
   { "title": "Deep Work", "author": "Cal Newport", "rating": 4.5, "status": "read" },
   { "title": "Outwitting the Devil", "author": "Napoleon Hill", "rating": 4.5, "status": "read" },
   { "title": "Never Eat Alone", "author": "Keith Ferrazzi & Tahl Raz", "rating": 4.5, "status": "read" },
   { "title": "The 5 AM Club", "author": "Robin Sharma", "rating": 4, "status": "read" },
-  { "title": "11 Rules for Life", "author": "Chetan Bhagat", "rating": 3.5, "status": "read" },
-  { "title": "Atomic Habits", "author": "James Clear", "rating": 4.5, "status": "read" },
-  { "title": "Percy Jackson & The Olympians (all 5)", "author": "Rick Riordan", "rating": 4, "status": "read" }
+  { "title": "11 Rules for Life", "author": "Chetan Bhagat", "coverFile": "books/11-rules-for-life.png", "rating": 3.5, "status": "read" },
+  { "title": "Atomic Habits", "author": "James Clear", "rating": 4.5, "status": "read" }
 ]

@@ -16,6 +16,10 @@
   --soft: #f2e7e2;
   --shadow: 0 8px 20px rgba(31, 31, 31, 0.05);
   --shadow-hover: 0 12px 28px rgba(31, 31, 31, 0.1);
+  --wood: #8a5a36;
+  --wood-dark: #5e3b22;
+  --shelf-back: #f3e9df;
+  --gold: #b8892f;
   color-scheme: light;
 }
 
@@ -35,6 +39,10 @@
   --soft: #2f2926;
   --shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
   --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.5);
+  --wood: #6b4429;
+  --wood-dark: #3f2716;
+  --shelf-back: #1a1614;
+  --gold: #d4a94e;
   color-scheme: dark;
 }
 
@@ -415,28 +423,435 @@ a:hover {
   }
 }
 
-table {
-  width: 100%;
-  table-layout: fixed;
-  border-collapse: collapse;
-  margin: 1rem 0;
+.muted {
+  color: var(--muted);
+  font-style: italic;
 }
 
-th,
-td {
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--border);
-  text-align: left;
-  word-wrap: break-word;
+/* ---------- Book shelf (hobbies/books) ---------- */
+
+/* The bookcase: a "currently reading" shelf on top, finished books below */
+.bookcase {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
 }
 
-th {
-  background: var(--soft);
-  font-weight: 600;
+/* A shelf: books stand on a wooden plank; it scrolls sideways if there are more books than fit */
+.shelf {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  padding: 40px 20px 0;
+  background: linear-gradient(180deg, var(--shelf-back), var(--soft));
+  border-bottom: 16px solid var(--wood);
+  border-radius: 6px 6px 2px 2px;
+  box-shadow: 0 6px 0 var(--wood-dark), 0 14px 18px rgba(0, 0, 0, 0.18);
+  overflow-x: auto;
 }
 
-th:last-child,
-td:last-child {
+.shelf-hint {
+  margin: 22px 0 0;
   text-align: center;
-  width: 9rem;
+  color: var(--muted);
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+/* A spine: cover color + shading so it reads as a rounded book.
+   Height starts at --h and grows to fit the full title. */
+.spine {
+  flex-shrink: 0;
+  width: var(--w);
+  min-height: var(--h);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 0;
+  border: none;
+  border-radius: 3px 3px 1px 1px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, rgba(255, 255, 255, 0.12) 18%, rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, 0.08) 75%, rgba(0, 0, 0, 0.35) 100%),
+    var(--spine);
+  color: var(--spine-ink);
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 1px 0 2px rgba(0, 0, 0, 0.25);
+}
+
+/* Gilt bands near the top and bottom of each spine */
+.spine::before,
+.spine::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  height: 3px;
+  border-top: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  opacity: 0.55;
+}
+
+.spine::before {
+  top: 9px;
+}
+
+.spine::after {
+  bottom: 9px;
+}
+
+.spine-title,
+.spine-author {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  font-family: "Cinzel", "Times New Roman", serif;
+  letter-spacing: 1px;
+}
+
+.spine-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.spine-author {
+  font-size: 0.62rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.spine-sep {
+  font-size: 0.55rem;
+  opacity: 0.8;
+}
+
+.spine:hover,
+.spine:focus-visible {
+  transform: translateY(-12px);
+  box-shadow: 1px 8px 12px rgba(0, 0, 0, 0.3);
+  outline: none;
+}
+
+/* Each upright book sits in a slot so it stands on the plank */
+.slot {
+  display: flex;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+/* Currently reading: the book lies flat, a star floats above it */
+/* A small wall shelf on the left, just wide enough for the book(s) on it */
+.shelf-reading {
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  padding: 16px 28px 0;
+}
+
+.flat-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.spine-flat {
+  width: auto;
+  min-width: var(--h);
+  min-height: 0;
+  height: var(--w);
+  flex-direction: row;
+  padding: 0 26px;
+  border-radius: 1px 3px 3px 1px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 35%, rgba(0, 0, 0, 0.1) 75%, rgba(0, 0, 0, 0.35) 100%),
+    var(--spine);
+}
+
+.spine-flat .spine-title,
+.spine-flat .spine-author {
+  writing-mode: horizontal-tb;
+}
+
+.spine-flat::before,
+.spine-flat::after {
+  top: 4px;
+  bottom: 4px;
+  left: auto;
+  right: auto;
+  width: 3px;
+  height: auto;
+  border: none;
+  border-left: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+}
+
+.spine-flat::before {
+  left: 9px;
+}
+
+.spine-flat::after {
+  right: 9px;
+}
+
+.spine-flat:hover,
+.spine-flat:focus-visible {
+  transform: translateY(-6px);
+}
+
+.reading-star {
+  color: var(--gold);
+  font-size: 1.8rem;
+  line-height: 1;
+  margin-bottom: 10px;
+  text-shadow: 0 0 12px rgba(212, 169, 78, 0.7);
+  animation: star-float 2.6s ease-in-out infinite;
+}
+
+@keyframes star-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Pop-up when a book is clicked */
+.book-dialog {
+  width: min(560px, calc(100vw - 32px));
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.book-dialog[open] {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  animation: book-out 0.3s ease;
+}
+
+.book-dialog::backdrop {
+  background: rgba(20, 14, 10, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.book-dialog-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.book-dialog-close:hover,
+.book-dialog-close:focus-visible {
+  color: var(--accent);
+}
+
+.book-cover {
+  width: 180px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 3px 8px 8px 3px;
+  box-shadow: -4px 0 0 rgba(0, 0, 0, 0.18) inset, 0 14px 30px rgba(0, 0, 0, 0.28);
+  background: var(--img-bg);
+  flex-shrink: 0;
+  display: block;
+}
+
+.book-cover-blank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  background: var(--spine);
+  color: var(--spine-ink);
+  font-family: "Cinzel", "Times New Roman", serif;
+  font-size: 1.1rem;
+}
+
+.book-title {
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 6px 0 4px;
+}
+
+.book-author {
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+.book-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: "Cinzel", serif;
+  font-size: 0.7rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* Stars: five grey stars with gold ones laid over, clipped to the rating (4.3 → 86%) */
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--border);
+  cursor: default;
+}
+
+.stars-glyphs {
+  position: relative;
+  letter-spacing: 2px;
+}
+
+.stars-glyphs::before {
+  content: "★★★★★";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--rating) / 5 * 100%);
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--gold);
+}
+
+.stars-value {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.1rem;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.stars:hover .stars-value {
+  opacity: 1;
+}
+
+@keyframes book-out {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spine,
+  .book-dialog[open],
+  .reading-star {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Phones: finished books wrap onto more shelves instead of one long row.
+   Every row is --row tall and the plank is painted at the bottom of each row. */
+@media (max-width: 720px) {
+  .shelf-read {
+    --row: 220px;
+    --plank: 14px;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0 3px;
+    min-height: 0;
+    padding: 0 12px;
+    border-bottom: none;
+    border-radius: 6px;
+    overflow: visible;
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.18);
+    background:
+      linear-gradient(180deg, transparent calc(var(--row) - var(--plank)), var(--wood) calc(var(--row) - var(--plank)), var(--wood) calc(var(--row) - 4px), var(--wood-dark) calc(var(--row) - 4px)) 0 0 / 100% var(--row) repeat-y,
+      linear-gradient(180deg, var(--shelf-back), var(--soft));
+  }
+
+  .slot {
+    height: var(--row);
+    padding-bottom: var(--plank);
+  }
+
+  .bookcase {
+    gap: 22px;
+  }
+
+  .spine {
+    width: calc(var(--w) * 0.8);
+    min-height: calc(var(--h) * 0.72);
+    padding: 20px 0;
+  }
+
+  .spine-title {
+    font-size: 0.66rem;
+  }
+
+  /* Upright spines show just the title on phones; the author is in the pop-up */
+  .slot .spine-sep,
+  .slot .spine-author {
+    display: none;
+  }
+
+  /* Never taller than the shelf row; a very long title trails off with … */
+  .slot .spine {
+    max-height: calc(var(--row) - var(--plank) - 12px);
+    overflow: hidden;
+  }
+
+  .slot .spine-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .spine-flat {
+    width: auto;
+    min-width: calc(var(--h) * 0.8);
+    min-height: 0;
+    height: calc(var(--w) * 0.8);
+    padding: 0 22px;
+  }
+
+  .book-dialog[open] {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .book-cover {
+    width: 140px;
+  }
+
+  .book-title {
+    font-size: 1.7rem;
+  }
+
+  /* On touch screens there's no hover, so always show the number next to the stars */
+  .stars-value {
+    opacity: 1;
+  }
 }
