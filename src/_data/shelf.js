@@ -98,12 +98,13 @@ async function processCover(book, coverId) {
   return { color, webp: srcset(formats.webp), jpeg: srcset(formats.jpeg), src: formats.jpeg[0].url };
 }
 
-// Light covers get dark ink on the spine, dark covers get gold lettering.
-function inkFor(hex) {
+function luminance(hex) {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return luminance > 0.55 ? "#2a1d12" : "#f1dfb0";
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
+
+// Light covers get dark ink on the spine, dark covers get gold lettering.
+const inkFor = (hex) => (luminance(hex) > 0.55 ? "#2a1d12" : "#f1dfb0");
 
 export default async function () {
   // Read on every build (not once at import) so edits to books.json show up in `npm run dev`
@@ -135,6 +136,7 @@ export default async function () {
       cover,
       color,
       ink: inkFor(color),
+      nearBlack: luminance(color) < 0.25, // these turn cream in dark mode so they don't vanish into the wall
       spineTitle: book.spineTitle ?? book.title.replace(/\s*\(.*\)$/, ""),
       spineAuthor: book.author.split(" & ")[0].split(" ").pop(),
       width: Math.round(Math.min(64, Math.max(34, 22 + pages / 14))), // thicker book, wider spine

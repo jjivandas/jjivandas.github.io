@@ -26,7 +26,7 @@
           {% for book in shelf.reading %}
             <button class="spine spine-flat" type="button" data-book="{{ book.id }}"
                     aria-label="Currently reading: {{ book.title }} by {{ book.author }}"
-                    style="--spine: {{ book.color }}; --spine-ink: {{ book.ink }}; --w: {{ book.width }}px; --h: {{ book.height }}px">
+                    style="--spine: {{ book.color }}; --spine-ink: {{ book.ink }};{% if book.nearBlack %} --spine-night: #e6dccb; --ink-night: #2a1d12;{% endif %} --w: {{ book.width }}px; --h: {{ book.height }}px">
               {{ spineText(book) }}
             </button>
           {% endfor %}
@@ -40,7 +40,7 @@
         <div class="slot">
           <button class="spine" type="button" data-book="{{ book.id }}"
                   aria-label="{{ book.title }} by {{ book.author }}, rated {{ book.rating }} out of 5"
-                  style="--spine: {{ book.color }}; --spine-ink: {{ book.ink }}; --w: {{ book.width }}px; --h: {{ book.height }}px">
+                  style="--spine: {{ book.color }}; --spine-ink: {{ book.ink }};{% if book.nearBlack %} --spine-night: #e6dccb; --ink-night: #2a1d12;{% endif %} --w: {{ book.width }}px; --h: {{ book.height }}px">
             {{ spineText(book) }}
           </button>
         </div>
@@ -58,7 +58,7 @@
           <img class="book-cover" src="{{ book.cover.src }}" srcset="{{ book.cover.jpeg }}" sizes="180px" alt="Cover of {{ book.title }}" loading="lazy" decoding="async" eleventy:ignore>
         </picture>
       {% else %}
-        <div class="book-cover book-cover-blank" style="--spine: {{ book.color }}; --spine-ink: {{ book.ink }}">{{ book.title }}</div>
+        <div class="book-cover book-cover-blank" style="--spine: {{ book.color }}; --spine-ink: {{ book.ink }};{% if book.nearBlack %} --spine-night: #e6dccb; --ink-night: #2a1d12;{% endif %}">{{ book.title }}</div>
       {% endif %}
       <div class="book-info">
         {% if book.status == "reading" %}<span class="book-badge">★ Currently reading</span>{% endif %}
