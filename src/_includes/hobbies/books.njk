@@ -1,0 +1,23 @@
+{# Books page. Data: src/_data/books.json — status is "reading" or "read". #}
+<section class="section">
+  <p>Reading helps me learn with fewer distractions. I track both finished books and a growing list to read.</p>
+
+  <h2>Currently Reading</h2>
+  <ul>
+    {% for book in books %}{% if book.status == "reading" %}
+      <li><em>{{ book.title }}</em> — {{ book.author }}</li>
+    {% endif %}{% endfor %}
+  </ul>
+
+  <h2>Books I Have Read</h2>
+  <table>
+    <thead>
+      <tr><th>Book</th><th>Author</th><th>Rating (X/5)</th></tr>
+    </thead>
+    <tbody>
+      {% for book in books %}{% if book.status == "read" %}
+        <tr><td>{{ book.title }}</td><td>{{ book.author }}</td><td>{{ book.rating }}</td></tr>
+      {% endif %}{% endfor %}
+    </tbody>
+  </table>
+</section>

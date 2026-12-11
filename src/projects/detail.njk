@@ -22,6 +22,7 @@ eleventyComputed:
   {% endif %}
 </section>
 
+{% if project.details.length %}
 <section class="section">
   <h2>Details</h2>
   <ul>
@@ -30,13 +31,14 @@ eleventyComputed:
     {% endfor %}
   </ul>
 </section>
+{% endif %}
 
 {% if project.images.length %}
 <section class="section">
   <h2>Images</h2>
   <div class="grid two">
     {% for image in project.images %}
-      <img src="{{ image }}" alt="{{ project.title }} placeholder image">
+      <img src="{{ image }}" alt="{{ project.title }}">
     {% endfor %}
   </div>
 </section>

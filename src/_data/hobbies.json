@@ -39,22 +39,22 @@
     "recipes": [
       {
         "title": "Concoction",
-        "description": "Indian biryani-style dish with a twist.\nRecipe coming soon.",
+        "description": "Indian biryani-style dish with a twist.",
         "image": "/assets/images/Recipes/Concoction.jpg"
       },
       {
         "title": "One pot pasta",
-        "description": "Easy ground turkey/beef pasta with lots of nutrients.\nRecipe coming soon.",
+        "description": "Easy ground turkey/beef pasta with lots of nutrients.",
         "image": "/assets/images/Recipes/Pastoction.jpg"
       },
       {
         "title": "Oven trout",
-        "description": "Healthy steelhead trout with potatoes and vegetables.\nRecipe coming soon.",
+        "description": "Healthy steelhead trout with potatoes and vegetables.",
         "image": "/assets/images/Recipes/Trout.jpg"
       },
       {
         "title": "Egg avocado toast",
-        "description": "Filling breakfast with eggs, avocado, feta, and spices.\nRecipe coming soon.",
+        "description": "Filling breakfast with eggs, avocado, feta, and spices.",
         "image": "/assets/images/Recipes/Avocado-egg.jpg"
       }
     ]
@@ -69,6 +69,7 @@
       "As someone who can play 3 instruments, Drums, Keyboard/Piano, Harmonica, Music is one of my biggest passions."
     ],
     "image": "/assets/images/hobbies/J-music.jpg",
+    "showImageOnPage": false,
     "images": [],
     "links": []
   },

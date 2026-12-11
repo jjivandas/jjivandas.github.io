@@ -14,3 +14,20 @@
     } catch (e) {}
   });
 })();
+
+// Tabs: any [data-tabs] block with .tab-button[data-tab] and matching .tab-panel[data-panel].
+document.querySelectorAll("[data-tabs]").forEach(function (container) {
+  var buttons = container.querySelectorAll(".tab-button");
+  var panels = container.querySelectorAll(".tab-panel");
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var target = button.getAttribute("data-tab");
+      buttons.forEach(function (btn) {
+        btn.setAttribute("aria-selected", btn === button ? "true" : "false");
+      });
+      panels.forEach(function (panel) {
+        panel.hidden = panel.getAttribute("data-panel") !== target;
+      });
+    });
+  });
+});

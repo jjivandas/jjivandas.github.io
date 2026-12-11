@@ -9,7 +9,7 @@ title: Hobbies
     {% for hobby in hobbies %}
       <article class="list-card hobby-card">
         {% if hobby.image %}
-          <img class="hobby-card-image" src="{{ hobby.image }}" alt="{{ hobby.title }} placeholder image">
+          <img class="hobby-card-image" src="{{ hobby.image }}" alt="{{ hobby.title }}">
         {% endif %}
         <div class="hobby-card-body">
           <h2><a href="/hobbies/{{ hobby.slug }}/">{{ hobby.title }}</a></h2>

@@ -1,0 +1,21 @@
+{# Cooking page recipes. Data: "recipes" in the cooking entry of src/_data/hobbies.json. Tabs are wired up in js/site.js. #}
+{% if hobby.recipes.length %}
+<section class="section">
+  <h2>Recipes</h2>
+  <div class="tabs" data-tabs>
+    <div class="tab-list" role="tablist" aria-label="Recipes">
+      {% for recipe in hobby.recipes %}
+        <button class="tab-button" role="tab" type="button" aria-selected="{{ 'true' if loop.first else 'false' }}" data-tab="recipe-{{ loop.index }}">{{ recipe.title }}</button>
+      {% endfor %}
+    </div>
+    {% for recipe in hobby.recipes %}
+      <div class="tab-panel" role="tabpanel" data-panel="recipe-{{ loop.index }}" {% if not loop.first %}hidden{% endif %}>
+        {% if recipe.image %}
+          <img class="recipe-image" src="{{ recipe.image }}" alt="{{ recipe.title }}">
+        {% endif %}
+        <p>{{ recipe.description }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
